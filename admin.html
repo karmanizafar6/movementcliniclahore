@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clinic Admin | Movement Disorders Clinic Lahore</title>
+  <link rel="icon" href="clinic-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><img src="clinic-mark.svg" alt=""><span>Movement Disorders<small>CLINIC LAHORE</small></span></a>
+      <p class="side-label">Workspace</p>
+      <nav><a class="active" href="#dashboard">⌂ <span>Dashboard</span></a><a href="#appointments">▣ <span>Appointments</span></a><a href="#patients">♙ <span>Patients</span></a></nav>
+      <nav aria-label="User management"><a href="#users"><span aria-hidden="true">&#9825;</span><span>Users</span></a></nav>
+      <div class="side-footer"><span class="status-dot"></span><div><strong>Demo mode</strong><small>Local browser storage</small></div></div>
+    </aside>
+    <main class="main" id="dashboard">
+      <header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button><div><p class="eyebrow">Clinic operations</p><h1>Good morning, Admin</h1></div><a class="view-site" href="index.html">View public site ↗</a></header>
+      <div class="notice"><span>ⓘ</span><p><strong>Demo dashboard</strong> — requests are saved only in this browser. Connect Supabase before using real patient information.</p><button id="dismiss-notice" aria-label="Dismiss notice">×</button></div>
+      <section class="stats-grid" aria-label="Appointment summary"><article class="stat-card"><span class="stat-icon blue">▣</span><div><small>Total requests</small><strong id="total-count">0</strong><em>All time</em></div></article><article class="stat-card"><span class="stat-icon amber">◷</span><div><small>New requests</small><strong id="new-count">0</strong><em>Needs review</em></div></article><article class="stat-card"><span class="stat-icon green">✓</span><div><small>Confirmed</small><strong id="confirmed-count">0</strong><em>Upcoming visits</em></div></article><article class="stat-card"><span class="stat-icon purple">▤</span><div><small>This month</small><strong id="month-count">0</strong><em>Requested visits</em></div></article></section>
+      <section class="panel" id="appointments"><div class="panel-head"><div><p class="eyebrow">Patient requests</p><h2>Appointments</h2></div><button class="export-btn" id="export-csv">↓ Export CSV</button></div><div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search patient, phone or ID"></label><select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><select id="date-filter" aria-label="Filter by date"><option value="all">All dates</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Visit date</th><th>Reason</th><th>Status</th><th>Received</th><th></th></tr></thead><tbody id="appointments-body"></tbody></table><div class="empty" id="empty-state" hidden><div>◌</div><h3>No requests found</h3><p>New appointment requests from the public site will appear here.</p></div></div></section>
+      <section class="bottom-grid" id="patients"><article class="panel compact"><div class="panel-head"><div><p class="eyebrow">Quick guide</p><h2>Daily workflow</h2></div></div><ol class="workflow"><li><span>01</span><div><strong>Review new request</strong><p>Check the patient’s preferred date and reason.</p></div></li><li><span>02</span><div><strong>Contact the patient</strong><p>Confirm timing, fee and any preparation.</p></div></li><li><span>03</span><div><strong>Update the status</strong><p>Keep the appointment list accurate for the team.</p></div></li></ol></article><article class="panel compact"><div class="panel-head"><div><p class="eyebrow">Clinic details</p><h2>At a glance</h2></div></div><div class="clinic-details"><div><small>Doctor</small><strong>Dr Danish Bhatti, MD, FAAN</strong></div><div><small>Location</small><strong>BNI Shadman, Lahore</strong></div><div><small>Contact</small><strong>+92 308 7912740</strong></div></div></article></section>
+      <section class="panel users-panel" id="users" aria-labelledby="users-heading">
+        <div class="panel-head"><h2 id="users-heading">Users</h2></div>
+        <form class="user-form" id="user-form">
+          <label for="user-name">Name
+            <input id="user-name" required maxlength="100" autocomplete="off">
+          </label>
+          <label for="user-role">Role
+            <select id="user-role">
+              <option value="admin">Admin</option>
+              <option value="patient">Patient</option>
+              <option value="doctor">Doctor</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit">Add user</button>
+        </form>
+        <p class="user-feedback" id="user-feedback" role="status"></p>
+        <div class="table-wrap">
+          <table class="users-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Role</th></tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="details-dialog"><button class="dialog-close" id="close-dialog" aria-label="Close">×</button><p class="eyebrow">Appointment details</p><h2 id="dialog-name">Patient</h2><p class="dialog-id" id="dialog-id"></p><dl id="dialog-details"></dl><div class="dialog-actions"><button class="btn btn-primary" data-dialog-status="confirmed">Confirm visit</button><button class="btn btn-outline" data-dialog-status="completed">Mark completed</button><button class="btn btn-danger" data-dialog-status="cancelled">Cancel request</button></div></dialog>
+  <script src="admin.js"></script>
+</body>
+</html>
